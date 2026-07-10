@@ -1178,6 +1178,7 @@ function renderUrlRows(urls) { const l = document.getElementById('urlsList'); l.
 // ─── Mitglied-Dashboard ───────────────────────────────────────────────────────
 async function loadMitgliedProfil() {
   try {
+    if (!allSkills.length) allSkills = await api('GET', '/api/skills');
     const profil = await api('GET', '/api/mitglieder/meine');
     if (profil) {
       document.getElementById('mName').value = profil.name || '';
